@@ -14,12 +14,11 @@
 
 ![Die Zeile „Aufwand automatisch wählen“ im Modellmenü](menu-de.png)
 
-## Wofür die vier Aufwände gedacht sind
+## Wofür die drei Aufwände gedacht sind
 
 | Aufwand | Wofür |
 |---|---|
-| `off` | Chat, Bestätigungen, Nachschlagen, Konfiguration bearbeiten, Befehle ausführen |
-| `low` | kleine Änderungen, Umbenennungen, Aufräumen, ein bekanntes Muster anwenden |
+| `low` | Chat, Bestätigungen, Nachschlagen, Konfiguration bearbeiten, Befehle ausführen, kleine Änderungen, Umbenennungen, Aufräumen, ein bekanntes Muster anwenden |
 | `high` | Analyse, Fehlersuche, Erklären von Ursachen, nicht trivialer Code |
 | `max` | Architektur, Abwägen von Optionen, Mehrfaktor-Abwägungen, schwierige Fehler |
 

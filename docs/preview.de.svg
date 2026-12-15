@@ -31,14 +31,12 @@
   <path d="M786 130 h48" stroke="#b9c2d2" stroke-width="2"/>
   <path d="M826 124 l10 6 -10 6" fill="none" stroke="#b9c2d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <rect x="852" y="54" width="112" height="34" rx="17" fill="#ffffff" stroke="#dbe2ee" stroke-width="2"/>
-  <text class="t chip" x="884" y="76">off</text>
-  <rect x="852" y="96" width="112" height="34" rx="17" fill="#ffffff" stroke="#dbe2ee" stroke-width="2"/>
-  <text class="t chip" x="884" y="118">low</text>
-  <rect x="848" y="138" width="120" height="34" rx="17" fill="#eaf1ff" stroke="#9dbcff" stroke-width="2"/>
-  <text class="t chipOn" x="908" y="160" text-anchor="middle" font-size="14">high gewählt</text>
-  <rect x="852" y="180" width="112" height="34" rx="17" fill="#ffffff" stroke="#dbe2ee" stroke-width="2"/>
-  <text class="t chip" x="878" y="202">max</text>
+  <rect x="852" y="70" width="112" height="34" rx="17" fill="#ffffff" stroke="#dbe2ee" stroke-width="2"/>
+  <text class="t chip" x="908" y="92" text-anchor="middle">low</text>
+  <rect x="848" y="112" width="120" height="34" rx="17" fill="#eaf1ff" stroke="#9dbcff" stroke-width="2"/>
+  <text class="t chipOn" x="908" y="134" text-anchor="middle" font-size="14">high gewählt</text>
+  <rect x="852" y="154" width="112" height="34" rx="17" fill="#ffffff" stroke="#dbe2ee" stroke-width="2"/>
+  <text class="t chip" x="908" y="176" text-anchor="middle">max</text>
 
   <text class="t lbl" x="40" y="272">Die Karte merkt sich, was läuft und was noch offen ist. Ein kurzes „ok, weiter“ wird deshalb</text>
   <text class="t lbl" x="40" y="296">nach der offenen Arbeit beurteilt, nicht nach seiner Länge.</text>

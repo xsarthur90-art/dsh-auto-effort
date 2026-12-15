@@ -1,6 +1,8 @@
 // Offline checks: config validation and the two judge calls. No network, no host.
 import assert from 'node:assert/strict'
+import z from '@deepseek-ai/schemastery'
 import { resolveConfig } from '../config.js'
+import { Config } from '../schema.js'
 import { judgeLevel, summarizeCard, CARD_MAX_CHARS } from '../judge.js'
 
 const defaults = resolveConfig(undefined)
@@ -11,7 +13,7 @@ assert.equal(defaults.timeoutMs, 3000)
 assert.equal(defaults.cardInputChars, 600)
 assert.equal(defaults.cardMaxChars, 120)
 assert.equal(defaults.requireMaxForUpgrade, false)
-assert.deepEqual(defaults.levels, ['off', 'low', 'high', 'max'])
+assert.deepEqual(defaults.levels, ['low', 'high', 'max'])
 
 assert.throws(() => resolveConfig({ levels: ['xhigh'] }), /levels/)
 assert.throws(() => resolveConfig({ defaultLevel: 'medium' }), /defaultLevel/)
@@ -23,7 +25,21 @@ assert.throws(() => resolveConfig({ judgeModel: 5 }), /judgeModel/)
 // Blank and "model" both mean "judge with this conversation's own model".
 assert.equal(resolveConfig({ judgeModel: '  ' }).judgeModel, '  ')
 assert.equal(resolveConfig({ judgeModel: 'model' }).judgeModel, 'model')
-assert.deepEqual(resolveConfig({ levels: ['off', 'high', 'high'] }).levels, ['off', 'high'])
+// Old profiles that still name `off` keep working: it is dropped, and an
+// all-off list falls back to the three remaining levels.
+assert.deepEqual(resolveConfig({ levels: ['off', 'high', 'high'] }).levels, ['high'])
+assert.deepEqual(resolveConfig({ levels: ['off'] }).levels, ['low', 'high', 'max'])
+assert.equal(resolveConfig({ defaultLevel: 'off' }).defaultLevel, null)
+assert.equal(resolveConfig({ defaultLevel: 'high' }).defaultLevel, 'high')
+
+// The settings schema applies the same migration, including after the round
+// trip through JSON that DSH's plugin page performs.
+assert.deepEqual(Config({ levels: ['off', 'high', 'high'] }).levels, ['high'])
+assert.deepEqual(Config({ levels: ['off'] }).levels, ['low', 'high', 'max'])
+assert.equal(Config({ defaultLevel: 'off' }).defaultLevel, null)
+const revived = new z(Config.toJSON())
+assert.deepEqual(revived({ levels: ['off', 'low'] }).levels, ['low'])
+assert.equal(revived({ defaultLevel: 'off' }).defaultLevel, null)
 
 // The config may arrive as a volatile reference instead of a plain value.
 assert.equal(resolveConfig({ mode: { get: () => 'manual' } }).mode, 'manual')
@@ -54,10 +70,11 @@ function fakeLlm(answer, { delayMs = 0, usage = null, chunks = null, finishKind 
 const judge = (answer, options) =>
   judgeLevel({ llm: fakeLlm(answer, options), provider: 'deepseek', model: 'deepseek-flash', text: '好的', timeoutMs: 500 })
 
-assert.equal(await judge('off'), 'off')
 assert.equal(await judge('  HIGH\n'), 'high')
 assert.equal(await judge('等级：max。'), 'max')
 assert.equal(await judge('low'), 'low')
+// `off` is no longer a level DeepSeek offers, so it is not an answer we accept.
+await assert.rejects(() => judge('off'), /no level/)
 // A stream that arrives in pieces still forms one word.
 assert.equal(await judge('', { chunks: ['ma', 'x'] }), 'max')
 await assert.rejects(() => judge('我也不知道'), /no level/)
@@ -91,7 +108,7 @@ const timedOut = await judgeLevel({
 }).catch(error => error)
 assert.match(String(timedOut.message), /timed out/)
 
-// The blocking call must be tiny: one word, and the effort is off.
+// The blocking call must be tiny: one word, with thinking disabled for it.
 const small = fakeLlm('low')
 await judgeLevel({ llm: small, provider: 'deepseek', model: 'deepseek-flash', text: 'x', timeoutMs: 500 })
 assert.equal(small.calls[0].maxTokens, 8)

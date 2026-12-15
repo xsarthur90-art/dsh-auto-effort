@@ -1,7 +1,7 @@
 {
   "name": "dsh-auto-effort",
-  "version": "0.2.6",
-  "description": "Per-turn reasoning effort picker for DeepSeek Harness: keeps a short task card and lets DeepSeek pick off/low/high/max for every message, in the same turn.",
+  "version": "0.2.7",
+  "description": "Per-turn reasoning effort picker for DeepSeek Harness: keeps a short task card and lets DeepSeek pick low/high/max for every message, in the same turn.",
   "type": "module",
   "license": "MIT",
   "keywords": [

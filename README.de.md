@@ -31,20 +31,19 @@ Etwas kaputt? [Issue öffnen](https://github.com/xsarthur90-art/dsh-auto-effort/
 
 ## Wie es urteilt
 
-Das Plugin dockt an das neueste DeepSeek-Modell an. Es fasst die Unterhaltung zusammen und hält im Hintergrund eine Karte mit höchstens 120 Zeichen bereit. Jedes Mal, wenn Sie eine Nachricht senden, liest es diese Nachricht plus die Karte und wählt dann einen der vier Aufwände. Die Karte hält fest, was die Unterhaltung gerade tut und was noch offen ist, sodass „ok, mach weiter“ anhand der ausstehenden Arbeit beurteilt wird und nicht anhand seiner eigenen Länge.
+Das Plugin dockt an das neueste DeepSeek-Modell an. Es fasst die Unterhaltung zusammen und hält im Hintergrund eine Karte mit höchstens 120 Zeichen bereit. Jedes Mal, wenn Sie eine Nachricht senden, liest es diese Nachricht plus die Karte und wählt dann einen der drei Aufwände. Die Karte hält fest, was die Unterhaltung gerade tut und was noch offen ist, sodass „ok, mach weiter“ anhand der ausstehenden Arbeit beurteilt wird und nicht anhand seiner eigenen Länge.
 
 | Aufwand | Wofür DeepSeek ihn wählt | Gemessenes Beispiel |
 |---|---|---|
-| `off` | Chat, Bestätigungen, Nachschlagen, Konfiguration bearbeiten, Befehle ausführen | das aktuelle Verzeichnis auflisten |
-| `low` | kleine Änderungen, Umbenennungen, Aufräumen, ein bekanntes Muster anwenden | diese Variablen einheitlich umbenennen |
+| `low` | Chat, Bestätigungen, Nachschlagen, Konfiguration bearbeiten, Befehle ausführen, kleine Änderungen, Umbenennungen, Aufräumen, ein bekanntes Muster anwenden | diese Variablen einheitlich umbenennen |
 | `high` | Analyse, Fehlersuche, Erklären von Ursachen, nicht trivialer Code | hilf mir herauszufinden, warum dieser Ansatz langsam ist |
 | `max` | Architektur, Abwägen von Optionen, Mehrfaktor-Abwägungen, schwierige Fehler | dieses sporadische Speicherleck in den Logs bis zur Ursache zurückverfolgen |
 
-> DeepSeek dokumentiert den Stärkeparameter (`low` / `high` / `max`, plus `off` für ausgeschaltetes Denken), sagt aber **nie, welche Art von Aufgabe zu welchem Aufwand gehört**. Die obige Tabelle ist das, was der DeepSeek-Judge von sich aus vorschlägt, ohne menschliche Vorgabe; jedes Beispiel wurde mit dem echten Judge ausgeführt.
+> DeepSeek bietet jetzt drei Denkstufen (`low` / `high` / `max`; Denken ist standardmäßig aktiv, `off` ist kein Aufwand mehr), sagt aber **nie, welche Art von Aufgabe zu welchem Aufwand gehört**. Die obige Tabelle ist das, was der DeepSeek-Judge von sich aus vorschlägt, ohne menschliche Vorgabe; die Beispiele stammen aus echten Judge-Läufen.
 
 ## Kosten
 
-Das Plugin führt pro Nachricht eine Beurteilung und eine Kartenaktualisierung durch. Die Beurteilung antwortet immer nur mit einem Wort — off, low, high oder max — und kostet daher kaum Tokens; sie dauert etwa 0,7 s. Die Karte ist auf 120 Zeichen begrenzt und wächst daher nie mit der Unterhaltung. Die Karte wird nach der Antwort im Hintergrund geschrieben und verlängert Ihre Wartezeit nie.
+Das Plugin führt pro Nachricht eine Beurteilung und eine Kartenaktualisierung durch. Die Beurteilung antwortet immer nur mit einem Wort — low, high oder max — und kostet daher kaum Tokens; sie dauert etwa 0,7 s. Die Karte ist auf 120 Zeichen begrenzt und wächst daher nie mit der Unterhaltung. Die Karte wird nach der Antwort im Hintergrund geschrieben und verlängert Ihre Wartezeit nie.
 
 | Pro Nachricht | Außerhalb der Stoßzeiten | Stoßzeiten |
 |---|---|---|
@@ -94,7 +93,7 @@ Normalerweise müssen Sie nichts davon bearbeiten. Alles Folgende dient dem Fein
 |---|---|---|
 | `enabled` | `true` | Hauptschalter; aus bedeutet, dass keine Beurteilungslogik geladen wird |
 | `mode` | `auto` | der Standard für neue Unterhaltungen: `auto` beurteilt jede Nachricht, `manual` übergibt nur; der Schalter im Menü ändert die Unterhaltung, in der Sie sich befinden |
-| `levels` | `["off","low","high","max"]` | Aufwände, die der Automatikmodus verwenden darf |
+| `levels` | `["low","high","max"]` | Aufwände, die der Automatikmodus verwenden darf |
 | `judgeModel` | `deepseek-flash` | Modell für die Beurteilung; leer oder `model` beurteilt mit dem Modell dieser Unterhaltung |
 | `timeoutMs` | `3000` | Zeitlimit für die Beurteilung; bei Zeitüberschreitung wird der aktuelle Aufwand verwendet |
 | `defaultLevel` | `null` | Ersatzaufwand, wenn die Beurteilung fehlschlägt; `null` bedeutet, der aktuelle Aufwand bleibt erhalten |

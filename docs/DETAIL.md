@@ -14,12 +14,11 @@
 
 ![The Auto-select effort row in the model menu](menu-en.png)
 
-## What the four efforts are for
+## What the three efforts are for
 
 | Effort | What it is for |
 |---|---|
-| `off` | chat, confirmations, lookups, config edits, running commands |
-| `low` | small edits, renames, tidying, applying a known pattern |
+| `low` | chat, confirmations, lookups, config edits, running commands; small edits, renames, tidying, applying a known pattern |
 | `high` | analysis, debugging, explaining why, non-trivial code |
 | `max` | architecture, comparing options, multi-factor tradeoffs, hard bugs |
 

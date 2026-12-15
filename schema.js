@@ -8,8 +8,16 @@
  */
 import z from '@deepseek-ai/schemastery'
 
-/** Four efforts the DeepSeek adapter publishes. */
-const LEVEL = z.union([z.const('off'), z.const('low'), z.const('high'), z.const('max')])
+/** The three efforts DeepSeek now offers in its menu. */
+const LEVEL = z.union([z.const('low'), z.const('high'), z.const('max')])
+
+/**
+ * The old four-level shape, kept only so a profile saved before `off` was
+ * removed still loads. The transforms are self-contained functions: DSH's
+ * settings page serialises schemas to JSON and revives callbacks with
+ * `new Function(...)`, so they must not close over module variables.
+ */
+const LEGACY_LEVEL = z.union([z.const('off'), LEVEL])
 
 export const Config = z.object({
   enabled: z.boolean().default(true).description('开启插件。关闭后插件完全不介入。'),
@@ -19,8 +27,14 @@ export const Config = z.object({
     .volatile()
     .description('新对话的默认值：manual 不自动选择，auto 每条消息自动判断。模型菜单里的开关只影响当前这个对话。'),
   levels: z
-    .array(LEVEL)
-    .default(['off', 'low', 'high', 'max'])
+    .transform(z.array(LEGACY_LEVEL).default(['low', 'high', 'max']), list => {
+      const kept = []
+      for (const level of list) {
+        if (level !== 'off' && !kept.includes(level)) kept.push(level)
+      }
+      return kept.length > 0 ? kept : ['low', 'high', 'max']
+    })
+    .default(['low', 'high', 'max'])
     .description('允许自动选择的推理等级集合。'),
   judgeModel: z
     .string()
@@ -39,7 +53,7 @@ export const Config = z.object({
     .default(120)
     .description('便签自身的字数上限；调小更省钱，但准确率可能降低。'),
   defaultLevel: z
-    .union([z.const(null), LEVEL])
+    .transform(z.union([z.const(null), z.const('off'), LEVEL]), level => (level === 'off' ? null : level))
     .default(null)
     .description('判断失败时使用的推理等级；null 表示保持你手动选的推理等级。'),
   logFile: z.string().default(null).description('调试日志路径；留空用默认位置。'),

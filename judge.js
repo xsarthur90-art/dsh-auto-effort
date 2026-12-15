@@ -28,21 +28,20 @@ export const TEXT_MAX_CHARS = 2000
 export const LEVEL_SYSTEM = [
   '你是任务难度判断器。输入是任务便签（可能为空）和用户的新消息。',
   '只判断“回答这条消息需要多强的推理”，不要回答它。',
-  '只输出一个词：off、low、high、max，不要解释、不要标点、不要换行。',
+  '只输出一个词：low、high、max，不要解释、不要标点、不要换行。',
 ].join('\n')
 
-/** The four-way rubric from the brief §2.3, plus the card rules. */
+/** The three-way rubric (DeepSeek removed the `off` effort), plus the card rules. */
 export const LEVEL_INSTRUCTION = [
-  '推理等级标准：',
-  'off：闲聊、确认、查资料、改配置、跑命令。',
-  'low：小改动、改名、整理；做法已经明确，照着改就行（改语法、改写法、统一命名）。',
+  '推理等级标准（只有 low、high、max 三档）：',
+  'low：闲聊、确认、查资料、改配置、跑命令，以及小改动、改名、整理；做法已经明确，照着做就行。',
   'high：需要自己拿主意——分析原因、排查报错、解释原理、写较复杂代码、做设计取舍。',
   'max：架构方案、多方案比较、多因素权衡、疑难 bug 的根因、长链条推理。',
   '',
   '便签是这轮对话在做的事：',
-  '用户只回“开始”“好的”“继续”，就按便签里没做完的事判，别因为它短就判 off。',
+  '用户只回“开始”“好的”“继续”，就按便签里没做完的事判，别因为它短就判 low。',
   '消息和便签无关（换了话题），就当便签是空的。',
-  '能独立回答的小问题就是新话题：问时间、日期、天气、几点这类一句话就能答的事，即使带了“顺便”“对了”，也判 off，不要因为便签里正忙别的就判高。',
+  '能独立回答的小问题就是新话题：问时间、日期、天气、几点这类一句话就能答的事，即使带了“顺便”“对了”，也判 low，不要因为便签里正忙别的就判高。',
 ].join('\n')
 
 /** Stable prefix for the background card call. */
@@ -61,10 +60,10 @@ export function cardInstruction(maxChars = CARD_MAX_CHARS) {
   ].join('\n')
 }
 
-const WORD_RE = /\b(off|low|high|max)\b/i
+const WORD_RE = /\b(low|high|max)\b/i
 
 /** One clean word and nothing else — the only shape a truncated answer may take. */
-const EXACT_WORD_RE = /^(off|low|high|max)[.!。]?$/i
+const EXACT_WORD_RE = /^(low|high|max)[.!。]?$/i
 
 /** Failures worth one more attempt; a timeout is not, since the user is waiting. */
 const RETRYABLE = /fetch failed|ECONNREFUSED|ECONNRESET|ENOTFOUND|ETIMEDOUT|EHOSTUNREACH|socket hang up|network error|getaddrinfo|\b429\b|rate.?limit|too many requests|overloaded|\b50[0-9]\b|internal server error|bad gateway|service unavailable|upstream error|returned no level|truncated/i
@@ -153,7 +152,7 @@ async function call({ llm, provider, model, system, prompt, maxTokens, timeoutMs
  * @param {number} options.timeoutMs
  * @param {AbortSignal} [options.signal]
  * @param {(message: string) => void} [options.debug]
- * @returns {Promise<string>} one of off|low|high|max.
+ * @returns {Promise<string>} one of low|high|max.
  */
 export async function judgeLevel({ llm, provider, model, text, card, cardMaxChars = CARD_MAX_CHARS, timeoutMs, signal, debug, onUsage }) {
   const known = typeof card === 'string' && card.trim() !== '' ? card.trim().slice(0, cardMaxChars) : null

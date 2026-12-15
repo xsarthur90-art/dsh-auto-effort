@@ -31,20 +31,19 @@ Quelque chose ne fonctionne pas ? [Ouvrez un ticket](https://github.com/xsarthur
 
 ## Comment il décide
 
-Le plugin s'appuie sur le dernier modèle DeepSeek. Il résume la conversation et conserve en arrière-plan une fiche de 120 caractères maximum. Chaque fois que vous envoyez un message, il lit ce message et la fiche, puis choisit l'un des quatre efforts. La fiche consigne ce que fait la conversation et ce qu'il reste à faire : ainsi, « ok, vas-y » est évalué d'après le travail en attente, et non d'après sa propre longueur.
+Le plugin s'appuie sur le dernier modèle DeepSeek. Il résume la conversation et conserve en arrière-plan une fiche de 120 caractères maximum. Chaque fois que vous envoyez un message, il lit ce message et la fiche, puis choisit l'un des trois efforts. La fiche consigne ce que fait la conversation et ce qu'il reste à faire : ainsi, « ok, vas-y » est évalué d'après le travail en attente, et non d'après sa propre longueur.
 
 | Effort | Pour quoi DeepSeek le choisit | Exemple mesuré |
 |---|---|---|
-| `off` | discussion, confirmations, recherches, modifications de configuration, exécution de commandes | lister le répertoire courant |
-| `low` | petites modifications, renommages, rangement, application d'un schéma connu | renommer ces variables de façon cohérente |
+| `low` | discussion, confirmations, recherches, modifications de configuration, exécution de commandes, petites modifications, renommages, rangement, application d'un schéma connu | renommer ces variables de façon cohérente |
 | `high` | analyse, débogage, explication de cause, code non trivial | aide-moi à comprendre pourquoi cette approche est lente |
 | `max` | architecture, comparaison d'options, arbitrages multi-critères, bugs difficiles | remonter à la cause racine de cette fuite mémoire intermittente dans les journaux |
 
-> DeepSeek documente le paramètre de force (`low` / `high` / `max`, plus `off` pour désactiver la réflexion) mais **ne dit jamais quel type de tâche correspond à quel effort**. Le tableau ci-dessus est ce que le juge DeepSeek propose de lui-même, sans intervention humaine ; chaque exemple a été testé sur le vrai juge.
+> DeepSeek propose désormais trois niveaux de raisonnement (`low` / `high` / `max` ; la réflexion est activée par défaut et `off` n'est plus un effort) mais **ne dit jamais quel type de tâche correspond à quel effort**. Le tableau ci-dessus est ce que le juge DeepSeek propose de lui-même, sans intervention humaine ; les exemples proviennent de jugements réels.
 
 ## Coût
 
-Le plugin effectue une évaluation et une mise à jour de la fiche par message. L'évaluation ne répond jamais qu'un seul mot — off, low, high ou max — elle ne coûte donc presque aucun token et prend environ 0,7 s. La fiche est limitée à 120 caractères et ne s'allonge donc jamais avec la conversation. Elle est écrite en arrière-plan après la réponse et n'allonge jamais votre attente.
+Le plugin effectue une évaluation et une mise à jour de la fiche par message. L'évaluation ne répond jamais qu'un seul mot — low, high ou max — elle ne coûte donc presque aucun token et prend environ 0,7 s. La fiche est limitée à 120 caractères et ne s'allonge donc jamais avec la conversation. Elle est écrite en arrière-plan après la réponse et n'allonge jamais votre attente.
 
 | Par message | Heures creuses | Heures de pointe |
 |---|---|---|
@@ -94,7 +93,7 @@ Vous n'avez normalement rien à modifier ici. Tout ce qui suit sert au réglage 
 |---|---|---|
 | `enabled` | `true` | interrupteur principal ; désactivé, aucune logique d'évaluation n'est chargée |
 | `mode` | `auto` | valeur par défaut des nouvelles conversations : `auto` évalue chaque message, `manual` laisse simplement la main ; l'interrupteur du menu modifie la conversation en cours |
-| `levels` | `["off","low","high","max"]` | efforts que le mode automatique peut utiliser |
+| `levels` | `["low","high","max"]` | efforts que le mode automatique peut utiliser |
 | `judgeModel` | `deepseek-flash` | modèle utilisé pour l'évaluation ; vide ou `model` évalue avec le modèle de cette conversation |
 | `timeoutMs` | `3000` | délai d'attente de l'évaluation ; en cas de dépassement, l'effort en cours est utilisé |
 | `defaultLevel` | `null` | effort de repli si l'évaluation échoue ; `null` conserve l'effort en cours |

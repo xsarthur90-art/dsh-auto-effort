@@ -5,7 +5,14 @@
  * it.
  */
 
-export const LEVELS = Object.freeze(['off', 'low', 'high', 'max'])
+export const LEVELS = Object.freeze(['low', 'high', 'max'])
+
+/**
+ * Older versions let the judge choose `off`. DeepSeek no longer offers it as a
+ * reasoning level, so configs that still name it are migrated: `off` is dropped
+ * from `levels`, and a default of `off` falls back to keeping the manual level.
+ */
+const LEGACY_LEVELS = new Set(['off'])
 
 /** Config. The judge and the card are the only parts that cost money. */
 export const DEFAULT_CONFIG = Object.freeze({
@@ -71,9 +78,11 @@ export function resolveConfig(raw) {
   if (!Array.isArray(levelsInput) || levelsInput.length === 0) fail('levels must be a non-empty array')
   const levels = []
   for (const level of levelsInput) {
+    if (LEGACY_LEVELS.has(level)) continue
     if (!LEVELS.includes(level)) fail(`levels contains "${String(level)}"; allowed: ${LEVELS.join(', ')}`)
     if (!levels.includes(level)) levels.push(level)
   }
+  if (levels.length === 0) levels.push(...LEVELS)
 
   // Empty or "model" both mean: judge with whatever model this conversation is
   // already using, so the judge always sees the same route the user picked.
@@ -85,7 +94,8 @@ export function resolveConfig(raw) {
   const cardMaxChars = positiveInteger(field(input, 'cardMaxChars'), 'cardMaxChars', DEFAULT_CONFIG.cardMaxChars)
 
   const defaultLevel = field(input, 'defaultLevel') ?? DEFAULT_CONFIG.defaultLevel
-  if (defaultLevel !== null && !LEVELS.includes(defaultLevel)) {
+  const normalizedDefault = LEGACY_LEVELS.has(defaultLevel) ? null : defaultLevel
+  if (normalizedDefault !== null && !LEVELS.includes(normalizedDefault)) {
     fail(`defaultLevel must be null or one of ${LEVELS.join(', ')}`)
   }
 
@@ -106,7 +116,7 @@ export function resolveConfig(raw) {
     timeoutMs,
     cardInputChars,
     cardMaxChars,
-    defaultLevel,
+    defaultLevel: normalizedDefault,
     requireMaxForUpgrade,
     debug,
     logFile,

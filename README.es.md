@@ -31,20 +31,19 @@ Deja de elegir un esfuerzo. Instálalo una vez y **DeepSeek elegirá uno por cad
 
 ## Cómo decide
 
-El complemento se conecta al modelo más reciente de DeepSeek. Resume la conversación y mantiene en segundo plano una ficha de 120 caracteres como máximo. Cada vez que envías un mensaje, lee ese mensaje junto con la ficha y elige uno de los cuatro esfuerzos. La ficha registra qué está haciendo la conversación y qué queda pendiente, de modo que «vale, adelante» se evalúa según el trabajo pendiente y no según su propia longitud.
+El complemento se conecta al modelo más reciente de DeepSeek. Resume la conversación y mantiene en segundo plano una ficha de 120 caracteres como máximo. Cada vez que envías un mensaje, lee ese mensaje junto con la ficha y elige uno de los tres esfuerzos. La ficha registra qué está haciendo la conversación y qué queda pendiente, de modo que «vale, adelante» se evalúa según el trabajo pendiente y no según su propia longitud.
 
 | Esfuerzo | Para qué lo elige DeepSeek | Ejemplo medido |
 |---|---|---|
-| `off` | charla, confirmaciones, consultas, edición de configuración, ejecución de comandos | lista el directorio actual |
-| `low` | ediciones pequeñas, renombrados, orden y limpieza, aplicar un patrón conocido | renombra estas variables de forma coherente |
+| `low` | charla, confirmaciones, consultas, edición de configuración, ejecución de comandos, ediciones pequeñas, renombrados, orden y limpieza, aplicar un patrón conocido | renombra estas variables de forma coherente |
 | `high` | análisis, depuración, explicar el porqué, código no trivial | ayúdame a averiguar por qué este enfoque es lento |
 | `max` | arquitectura, comparación de opciones, decisiones con varios factores, errores difíciles | rastrea en el registro la causa raíz de esta fuga de memoria intermitente |
 
-> DeepSeek documenta el parámetro de intensidad (`low` / `high` / `max`, además de `off` para desactivar el razonamiento), pero **nunca dice qué tipo de tarea corresponde a cada esfuerzo**. La tabla anterior es lo que sugiere el evaluador de DeepSeek por sí solo, sin intervención humana; cada ejemplo se ejecutó con el evaluador real.
+> DeepSeek ofrece ahora tres niveles de razonamiento (`low` / `high` / `max`; el razonamiento está activado por defecto y `off` ya no es un nivel), pero **nunca dice qué tipo de tarea corresponde a cada esfuerzo**. La tabla anterior es lo que sugiere el evaluador de DeepSeek por sí solo, sin intervención humana; los ejemplos provienen de evaluaciones reales.
 
 ## Coste
 
-El complemento hace una evaluación y una actualización de la ficha por mensaje. La evaluación solo devuelve una palabra —off, low, high o max—, así que apenas consume tokens y tarda unos 0,7 s. La ficha está limitada a 120 caracteres, por lo que nunca crece con la conversación. La ficha se escribe en segundo plano después de la respuesta y nunca alarga tu espera.
+El complemento hace una evaluación y una actualización de la ficha por mensaje. La evaluación solo devuelve una palabra —low, high o max—, así que apenas consume tokens y tarda unos 0,7 s. La ficha está limitada a 120 caracteres, por lo que nunca crece con la conversación. La ficha se escribe en segundo plano después de la respuesta y nunca alarga tu espera.
 
 | Por mensaje | Horas valle | Horas punta |
 |---|---|---|
@@ -94,7 +93,7 @@ Normalmente no necesitas editar nada de esto. Todo lo siguiente sirve para ajust
 |---|---|---|
 | `enabled` | `true` | interruptor principal; si está desactivado, no se carga la lógica de evaluación |
 | `mode` | `auto` | valor predeterminado para conversaciones nuevas: `auto` evalúa cada mensaje y `manual` solo cede el control; el interruptor del menú cambia la conversación en la que estás |
-| `levels` | `["off","low","high","max"]` | esfuerzos que puede usar el modo automático |
+| `levels` | `["low","high","max"]` | esfuerzos que puede usar el modo automático |
 | `judgeModel` | `deepseek-flash` | modelo usado para evaluar; si está en blanco o es `model`, se evalúa con el modelo de esta misma conversación |
 | `timeoutMs` | `3000` | tiempo de espera de la evaluación; si se agota, se usa el esfuerzo actual |
 | `defaultLevel` | `null` | esfuerzo de reserva cuando falla la evaluación; `null` mantiene el esfuerzo actual |

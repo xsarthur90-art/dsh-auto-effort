@@ -66,7 +66,7 @@ export function stateOf(agent, config) {
       judgedTurns: 0,
       /** Consecutive judge failures. */
       failures: 0,
-      /** What the judge said for the turn running now (off/low/high/max). */
+      /** What the judge said for the turn running now (low/high/max). */
       judgedLevel: null,
       /** True from the first step of a turn until that turn stops. */
       running: false,

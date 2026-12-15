@@ -5,7 +5,6 @@
         enabled: true
         mode: auto
         levels:
-          - off
           - low
           - high
           - max

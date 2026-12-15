@@ -14,12 +14,11 @@
 
 ![A linha Esforço automático no menu do modelo](menu-pt.png)
 
-## Para que servem os quatro esforços
+## Para que servem os três esforços
 
 | Esforço | Para que serve |
 |---|---|
-| `off` | conversa, confirmações, consultas, edição de configuração, execução de comandos |
-| `low` | pequenas edições, renomeações, organização, aplicação de um padrão conhecido |
+| `low` | conversa, confirmações, consultas, edição de configuração, execução de comandos, pequenas edições, renomeações, organização, aplicação de um padrão conhecido |
 | `high` | análise, depuração, explicar o porquê, código não trivial |
 | `max` | arquitetura, comparação de opções, trade-offs de vários fatores, bugs difíceis |
 

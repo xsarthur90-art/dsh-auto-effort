@@ -124,7 +124,7 @@ function makeAgent(id, origin, effort = 'high') {
 
 // 4. A level the model does not advertise is never selected.
 {
-  const ctx = makeCtx({ efforts: ['off'], answer: 'high' })
+  const ctx = makeCtx({ efforts: ['low'], answer: 'high' })
   apply(ctx, {})
   const { agent, selections } = makeAgent('d')
   ctx.emit('agent/created', { agent })
@@ -159,7 +159,7 @@ function makeAgent(id, origin, effort = 'high') {
   ctx.emit('agent/created', { agent: one.agent })
   ctx.emit('agent/created', { agent: two.agent })
   await one.agent.followup(userMessage('first'))
-  one.agent.model.select({ provider: 'deepseek-account', model: 'deepseek-flash', reasoningEffort: 'off' })
+  one.agent.model.select({ provider: 'deepseek-account', model: 'deepseek-flash', reasoningEffort: 'low' })
   await one.agent.followup(userMessage('second'))
   await two.agent.followup(userMessage('third'))
   // one: 1 automatic select, then the manual pick, then nothing; two: judged again.
@@ -184,7 +184,7 @@ function makeAgent(id, origin, effort = 'high') {
 
 // 8. A step boundary never changes the level of the turn in progress.
 {
-  const ctx = makeCtx({ answer: 'off' })
+  const ctx = makeCtx({ answer: 'low' })
   apply(ctx, {})
   const { agent, selections } = makeAgent('h')
   ctx.emit('agent/created', { agent })

@@ -5,7 +5,7 @@
  * ---------------------
  * A judge model call reads the newest user message plus a short "task card" of
  * the conversation (what it is doing, what is left) and answers one word:
- * off / low / high / max. See `judge.js`. The card is rewritten in the
+ * low / high / max. See `judge.js`. The card is rewritten in the
  * background after each turn, so the judge always sees what the conversation is
  * about without paying for a growing transcript.
  *
@@ -29,8 +29,8 @@
  *
  * One level per turn. Every request in a turn is one API conversation, and a
  * thinking-mode request must carry back the `thinking` blocks of the earlier
- * assistant messages. A turn that started at `off` has none, so raising the
- * level halfway makes the API reject the request with
+ * assistant messages. A turn that started with thinking disabled has none, so
+ * raising the level halfway makes the API reject the request with
  *   The `content[].thinking` in the thinking mode must be passed back to the API.
  * The level is therefore decided once, before the turn starts, and never
  * changed while that turn runs.
@@ -144,9 +144,8 @@ function selectLevel(agent, selection) {
  * The reasoning levels this model actually advertises.
  *
  * A host LLM adapter publishes `reasoning.efforts` per model, and a model that
- * thinks only when it wants to may publish a short list - a DeepSeek connection
- * with thinking turned off advertises `off` alone. Selecting a level that is not
- * in that list makes the real request fail (`UNSUPPORTED_REASONING_EFFORT`), and
+ * thinks only when it wants to may publish a short list. Selecting a level that
+ * is not in that list makes the real request fail (`UNSUPPORTED_REASONING_EFFORT`), and
  * unlike the judge call it has no retry, so the plugin must not try.
  */
 async function supportedLevels(ctx, current, config) {

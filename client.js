@@ -1,13 +1,12 @@
 /**
  * Client half.
  *
- * 1. One switch inside the composer's model menu, below the four reasoning
- *    levels, plus a second line with this conversation's numbers.
+ * 1. One switch inside the composer's model menu, below the reasoning rows,
+ *    plus a second line with this conversation's numbers.
  * 2. A read-only cost panel on the plugin's own detail page.
  *
- * The switch is a switch, not a level: `off/low/high/max` are the only values the
- * API accepts, so "auto" never becomes an effort value. It turns automatic
- * selection on or off for THIS conversation only, through the loopback sidecar
+ * The switch is a switch, not a level: it turns automatic selection on or off
+ * for THIS conversation only, through the loopback sidecar
  * (see `server.js`), which reaches that conversation's state directly. The `mode`
  * field of the settings entry is only the default for new conversations, so
  * clicking this row never rewrites the profile patch.
@@ -73,7 +72,7 @@ window.__ModuleLoader__.load({
         bannerBusy: 'Auto-select is paused: the service is rate-limiting requests.',
         bannerServer: 'Auto-select is paused: the service returned an error.',
         bannerNetwork: 'Auto-select is paused: the network is unreachable.',
-        bannerNoAnswer: 'Auto-select is paused: the reply did not name off/low/high/max.',
+        bannerNoAnswer: 'Auto-select is paused: the reply did not name low/high/max.',
         bannerNotAllowed: 'Auto-select is paused: the answer was a level you turned off.',
         bannerUnsupported: 'Auto-select is paused: this model does not support that level.',
         bannerHostDown: 'Auto-select is paused: the model service was unavailable.',
@@ -109,7 +108,7 @@ window.__ModuleLoader__.load({
         bannerBusy: '自动选择已暂停：服务太忙，被限流了。',
         bannerServer: '自动选择已暂停：服务端临时出错。',
         bannerNetwork: '自动选择已暂停：网络连不上。',
-        bannerNoAnswer: '自动选择已暂停：模型没按要求回答，缺 off/low/high/max。',
+        bannerNoAnswer: '自动选择已暂停：模型没按要求回答，缺 low/high/max。',
         bannerNotAllowed: '自动选择已暂停：选出的等级不在你允许的范围里。',
         bannerUnsupported: '自动选择已暂停：当前模型不支持这个等级。',
         bannerHostDown: '自动选择已暂停：插件拿不到模型服务。',
@@ -145,7 +144,7 @@ window.__ModuleLoader__.load({
         bannerBusy: '自動選択を一時停止しました：サービスが混み合っており、レート制限中です。',
         bannerServer: '自動選択を一時停止しました：サーバー側で一時的なエラーが発生しました。',
         bannerNetwork: '自動選択を一時停止しました：ネットワークに接続できません。',
-        bannerNoAnswer: '自動選択を一時停止しました：回答に off/low/high/max が含まれていません。',
+        bannerNoAnswer: '自動選択を一時停止しました：回答に low/high/max が含まれていません。',
         bannerNotAllowed: '自動選択を一時停止しました：選ばれた強度は許可されていません。',
         bannerUnsupported: '自動選択を一時停止しました：このモデルはその強度に対応していません。',
         bannerHostDown: '自動選択を一時停止しました：モデルサービスを取得できません。',
@@ -181,7 +180,7 @@ window.__ModuleLoader__.load({
         bannerBusy: 'Selección en pausa: el servicio está limitando las peticiones.',
         bannerServer: 'Selección en pausa: el servicio devolvió un error.',
         bannerNetwork: 'Selección en pausa: no se puede acceder a la red.',
-        bannerNoAnswer: 'Selección en pausa: la respuesta no indicaba off/low/high/max.',
+        bannerNoAnswer: 'Selección en pausa: la respuesta no indicaba low/high/max.',
         bannerNotAllowed: 'Selección en pausa: la respuesta era un nivel que desactivaste.',
         bannerUnsupported: 'Selección en pausa: este modelo no admite ese nivel.',
         bannerHostDown: 'Selección en pausa: el servicio del modelo no estaba disponible.',
@@ -217,7 +216,7 @@ window.__ModuleLoader__.load({
         bannerBusy: 'Sélection en pause : le service limite les requêtes.',
         bannerServer: 'Sélection en pause : le service a renvoyé une erreur.',
         bannerNetwork: 'Sélection en pause : le réseau est inaccessible.',
-        bannerNoAnswer: 'Sélection en pause : la réponse ne nommait pas off/low/high/max.',
+        bannerNoAnswer: 'Sélection en pause : la réponse ne nommait pas low/high/max.',
         bannerNotAllowed: "Sélection en pause : la réponse correspondait à un niveau que vous avez désactivé.",
         bannerUnsupported: 'Sélection en pause : ce modèle ne prend pas en charge ce niveau.',
         bannerHostDown: 'Sélection en pause : le service du modèle était indisponible.',
@@ -253,7 +252,7 @@ window.__ModuleLoader__.load({
         bannerBusy: 'Automatische Auswahl pausiert: Der Dienst begrenzt Anfragen.',
         bannerServer: 'Automatische Auswahl pausiert: Der Dienst hat einen Fehler zurückgegeben.',
         bannerNetwork: 'Automatische Auswahl pausiert: Das Netzwerk ist nicht erreichbar.',
-        bannerNoAnswer: 'Automatische Auswahl pausiert: Die Antwort nannte kein off/low/high/max.',
+        bannerNoAnswer: 'Automatische Auswahl pausiert: Die Antwort nannte kein low/high/max.',
         bannerNotAllowed: 'Automatische Auswahl pausiert: Die Antwort war eine Stufe, die Sie deaktiviert haben.',
         bannerUnsupported: 'Automatische Auswahl pausiert: Dieses Modell unterstützt diese Stufe nicht.',
         bannerHostDown: 'Automatische Auswahl pausiert: Der Modelldienst war nicht verfügbar.',
@@ -289,7 +288,7 @@ window.__ModuleLoader__.load({
         bannerBusy: 'Автоматический выбор приостановлен: сервис ограничивает запросы.',
         bannerServer: 'Автоматический выбор приостановлен: сервис вернул ошибку.',
         bannerNetwork: 'Автоматический выбор приостановлен: сеть недоступна.',
-        bannerNoAnswer: 'Автоматический выбор приостановлен: в ответе не было off/low/high/max.',
+        bannerNoAnswer: 'Автоматический выбор приостановлен: в ответе не было low/high/max.',
         bannerNotAllowed: 'Автоматический выбор приостановлен: ответ — уровень, который вы отключили.',
         bannerUnsupported: 'Автоматический выбор приостановлен: эта модель не поддерживает такой уровень.',
         bannerHostDown: 'Автоматический выбор приостановлен: сервис модели был недоступен.',
@@ -325,7 +324,7 @@ window.__ModuleLoader__.load({
         bannerBusy: 'Seleção pausada: o serviço está limitando as requisições.',
         bannerServer: 'Seleção pausada: o serviço retornou um erro.',
         bannerNetwork: 'Seleção pausada: a rede está inacessível.',
-        bannerNoAnswer: 'Seleção pausada: a resposta não trazia off/low/high/max.',
+        bannerNoAnswer: 'Seleção pausada: a resposta não trazia low/high/max.',
         bannerNotAllowed: 'Seleção pausada: a resposta era um nível que você desativou.',
         bannerUnsupported: 'Seleção pausada: este modelo não suporta esse nível.',
         bannerHostDown: 'Seleção pausada: o serviço do modelo estava indisponível.',
@@ -915,7 +914,8 @@ window.__ModuleLoader__.load({
 
     // ---- level-pick watcher ---------------------------------------------
 
-    // Text of the four effort rows, as the host renders them. A pick of the row
+    // Text of the effort rows, as the host renders them (`off` is kept for older
+    // or custom providers; DeepSeek itself no longer offers it). A pick of the row
     // that is already checked returns inside the menu component before it asks
     // the host (`ModelSelect.tsx` chooseEffort), so the host never learns about
     // it; watching the click is the only way to honour "any hand-picked level

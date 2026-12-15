@@ -6,6 +6,24 @@ Updating a plugin always asks you to restart DSH before conversations that were
 already open pick up the new code — so it is worth knowing what a release
 changes before deciding when to restart. That is what this file is for.
 
+## 0.2.7 — 2026-12-15
+
+- DeepSeek no longer offers `off` as a reasoning level — thinking is on by
+  default and the menu lists three levels: `low` / `high` / `max`. The judge
+  now picks among those three, with the old `off` cases (chat, confirmations,
+  lookups, config edits, running commands) folded into `low`.
+- Older profiles that still set `levels` to include `off`, or `defaultLevel:
+  "off"`, keep loading: the schema drops `off` from `levels` and treats
+  `defaultLevel: "off"` as "keep the manual level".
+- All eight READMEs, detail pages, plugin-page descriptions and the mechanism
+  diagram now show three levels.
+
+## 0.2.6 — 2026-11-19
+
+- Add the PNG icon (`icon.png`) for plugin pages and package listings.
+- Fix the install command in all eight READMEs to match the current DSH CLI:
+  `dsh plugin --profile web add dsh-auto-effort`.
+
 ## 0.2.5 — 2026-11-19
 
 - The plugin UI, README, plugin page and the diagram now ship in all eight

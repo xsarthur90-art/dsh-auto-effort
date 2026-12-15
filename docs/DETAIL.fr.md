@@ -14,12 +14,11 @@
 
 ![La ligne Effort automatique dans le menu du modèle](menu-fr.png)
 
-## À quoi servent les quatre efforts
+## À quoi servent les trois efforts
 
 | Effort | À quoi il sert |
 |---|---|
-| `off` | discussion, confirmations, recherches, modifications de configuration, exécution de commandes |
-| `low` | petites modifications, renommages, rangement, application d'un schéma connu |
+| `low` | discussion, confirmations, recherches, modifications de configuration, exécution de commandes, petites modifications, renommages, rangement, application d'un schéma connu |
 | `high` | analyse, débogage, explication de cause, code non trivial |
 | `max` | architecture, comparaison d'options, arbitrages multi-critères, bugs difficiles |
 

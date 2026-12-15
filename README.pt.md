@@ -31,20 +31,19 @@ Algo quebrou? [Abra uma issue](https://github.com/xsarthur90-art/dsh-auto-effort
 
 ## Como ele avalia
 
-O plug-in se conecta ao modelo DeepSeek mais recente. Ele resume a conversa e mantém, em segundo plano, uma ficha de no máximo 120 caracteres. A cada mensagem enviada, ele lê essa mensagem junto com a ficha e escolhe um dos quatro esforços. A ficha registra o que a conversa está fazendo e o que falta, então "ok, pode ir" é avaliado pelo trabalho pendente, e não pelo próprio tamanho.
+O plug-in se conecta ao modelo DeepSeek mais recente. Ele resume a conversa e mantém, em segundo plano, uma ficha de no máximo 120 caracteres. A cada mensagem enviada, ele lê essa mensagem junto com a ficha e escolhe um dos três esforços. A ficha registra o que a conversa está fazendo e o que falta, então "ok, pode ir" é avaliado pelo trabalho pendente, e não pelo próprio tamanho.
 
 | Esforço | Para que o DeepSeek o escolhe | Exemplo medido |
 |---|---|---|
-| `off` | conversa, confirmações, consultas, edição de configuração, execução de comandos | listar o diretório atual |
-| `low` | pequenas edições, renomeações, organização, aplicação de um padrão conhecido | renomear estas variáveis de forma consistente |
+| `low` | conversa, confirmações, consultas, edição de configuração, execução de comandos, pequenas edições, renomeações, organização, aplicação de um padrão conhecido | renomear estas variáveis de forma consistente |
 | `high` | análise, depuração, explicar o porquê, código não trivial | me ajude a descobrir por que esta abordagem é lenta |
 | `max` | arquitetura, comparação de opções, trade-offs de vários fatores, bugs difíceis | rastrear no log a causa raiz deste vazamento de memória intermitente |
 
-> O DeepSeek documenta o parâmetro de força (`low` / `high` / `max`, além de `off` para desligar o raciocínio), mas **nunca diz que tipo de tarefa pertence a cada esforço**. A tabela acima é o que o avaliador do DeepSeek sugere sozinho, sem nenhuma entrada humana; cada exemplo foi testado no avaliador real.
+> O DeepSeek agora oferece três níveis de raciocínio (`low` / `high` / `max`; o raciocínio vem ativado por padrão e `off` deixou de ser um esforço), mas **nunca diz que tipo de tarefa pertence a cada esforço**. A tabela acima é o que o avaliador do DeepSeek sugere sozinho, sem nenhuma entrada humana; os exemplos vêm de avaliações reais.
 
 ## Custo
 
-O plug-in faz uma avaliação e uma atualização de ficha por mensagem. A avaliação só responde uma palavra — off, low, high ou max —, por isso quase não gasta tokens e leva cerca de 0,7 s. A ficha tem no máximo 120 caracteres, então nunca cresce com a conversa. A ficha é escrita em segundo plano depois da resposta e nunca aumenta sua espera.
+O plug-in faz uma avaliação e uma atualização de ficha por mensagem. A avaliação só responde uma palavra — low, high ou max —, por isso quase não gasta tokens e leva cerca de 0,7 s. A ficha tem no máximo 120 caracteres, então nunca cresce com a conversa. A ficha é escrita em segundo plano depois da resposta e nunca aumenta sua espera.
 
 | Por mensagem | Fora do pico | Pico |
 |---|---|---|
@@ -94,7 +93,7 @@ Normalmente você não precisa editar nada disso. Tudo abaixo serve para ajuste 
 |---|---|---|
 | `enabled` | `true` | interruptor principal; desligado, nenhuma lógica de avaliação é carregada |
 | `mode` | `auto` | o padrão para conversas novas: `auto` avalia cada mensagem, `manual` só passa adiante o controle; o interruptor do menu muda a conversa em que você está |
-| `levels` | `["off","low","high","max"]` | esforços que o modo automático pode usar |
+| `levels` | `["low","high","max"]` | esforços que o modo automático pode usar |
 | `judgeModel` | `deepseek-flash` | modelo usado para avaliar; em branco ou `model` avalia com o modelo desta mesma conversa |
 | `timeoutMs` | `3000` | tempo limite da avaliação; no tempo limite, usa-se o esforço atual |
 | `defaultLevel` | `null` | esforço de reserva quando a avaliação falha; `null` mantém o esforço atual |

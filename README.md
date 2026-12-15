@@ -31,20 +31,19 @@ Something broken? [Open an issue](https://github.com/xsarthur90-art/dsh-auto-eff
 
 ## How it judges
 
-The plugin plugs into the latest DeepSeek model. It summarises the conversation and keeps a card of at most 120 characters in the background. Every time you send a message it reads that message plus the card, then picks one of the four efforts. The card records what the conversation is doing and what is left, so "ok, go ahead" is judged by the pending work rather than by its own length.
+The plugin plugs into the latest DeepSeek model. It summarises the conversation and keeps a card of at most 120 characters in the background. Every time you send a message it reads that message plus the card, then picks one of the three efforts. The card records what the conversation is doing and what is left, so "ok, go ahead" is judged by the pending work rather than by its own length.
 
 | Effort | What DeepSeek picks it for | Measured example |
 |---|---|---|
-| `off` | chat, confirmations, lookups, config edits, running commands | list the current directory |
-| `low` | small edits, renames, tidying, applying a known pattern | rename these variables consistently |
+| `low` | chat, confirmations, lookups, config edits, running commands, small edits, renames, tidying, applying a known pattern | rename these variables consistently |
 | `high` | analysis, debugging, explaining why, non-trivial code | help me work out why this approach is slow |
 | `max` | architecture, comparing options, multi-factor tradeoffs, hard bugs | trace this intermittent memory leak in the log to its root cause |
 
-> DeepSeek documents the strength parameter (`low` / `high` / `max`, plus `off` for thinking off) but **never says which kind of task belongs to which effort**. The table above is what the DeepSeek judge suggests on its own, with no human input; every example was run against the real judge.
+> DeepSeek now offers three reasoning levels (`low` / `high` / `max`; thinking is on by default and `off` is no longer an effort) but **never says which kind of task belongs to which effort**. The table above is what the DeepSeek judge suggests on its own, with no human input; the examples come from real judge runs.
 
 ## Cost
 
-The plugin makes one judgement and one card update per message. The judgement only ever answers one word — off, low, high or max — so it costs almost no tokens, and it takes about 0.7 s. The card is capped at 120 characters, so it never grows with the conversation. The card is written in the background after the reply and never adds to your wait.
+The plugin makes one judgement and one card update per message. The judgement only ever answers one word — low, high or max — so it costs almost no tokens, and it takes about 0.7 s. The card is capped at 120 characters, so it never grows with the conversation. The card is written in the background after the reply and never adds to your wait.
 
 | Per message | Off-peak | Peak |
 |---|---|---|
@@ -94,7 +93,7 @@ You normally do not edit any of this. Everything below is for tuning and trouble
 |---|---|---|
 | `enabled` | `true` | master switch; off means no judging logic loads |
 | `mode` | `auto` | the default for new conversations: `auto` judges every message, `manual` only hands off; the menu switch changes the conversation you are in |
-| `levels` | `["off","low","high","max"]` | efforts auto mode may use |
+| `levels` | `["low","high","max"]` | efforts auto mode may use |
 | `judgeModel` | `deepseek-flash` | model used for judging; blank or `model` judges with this conversation's own model |
 | `timeoutMs` | `3000` | judge timeout; on timeout the current effort is used |
 | `defaultLevel` | `null` | fallback effort when judging fails; `null` means the current effort is kept |
