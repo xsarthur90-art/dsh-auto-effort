@@ -17,7 +17,7 @@ Etwas kaputt? [Issue öffnen](https://github.com/xsarthur90-art/dsh-auto-effort/
 
 ## Günstiger, schneller, entspannter — Kosten im Blick, jederzeit umschalten
 
-![Das Modellmenü mit der Zeile „Aufwand automatisch wählen“](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/menu-de.png)
+![Das Modellmenü mit der Zeile „Aufwand automatisch wählen“](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/menu-de.png)
 
 - **Günstiger**: Den Aufwand von Hand zu wählen heißt meistens, falsch zu wählen — zu niedrig bedeutet Nacharbeit und mehr Kosten, zu hoch verbrennt Tokens. Automatisch kostet pro Nachricht außerhalb der Stoßzeiten nur etwa `$0.0002` extra, zu Stoßzeiten etwa `$0.0004`.
 - **Schneller**: Die Wahl von Hand dauert zwei Klicks und 2–3 s; eine zu niedrige Wahl bedeutet, die Arbeit noch einmal zu machen, eine zu hohe verschwendet Denkzeit. Automatisch kostet nur etwa **0,7 s** pro Nachricht.
@@ -25,7 +25,7 @@ Etwas kaputt? [Issue öffnen](https://github.com/xsarthur90-art/dsh-auto-effort/
 - **Kosten im Blick**: Die Menüzeile zeigt die Durchläufe dieser Unterhaltung, die Kosten und die Beurteilungszeit; die Plugin-Seite führt eine laufende Summe.
 - **Jederzeit umschaltbar**: Schalten Sie es aus, wann immer Sie es nicht brauchen, und wieder ein, wenn Sie es brauchen.
 
-![Die Plugin-Seite mit den laufenden Summen](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/plugin-page-de.png)
+![So entscheidet es: Ihre Nachricht, die Aufgabenkarte und der gewählte Aufwand](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/preview-de.png)
 
 *Das ist die Plugin-Seite: DSH → Plugins → dsh-auto-effort.*
 

@@ -6,6 +6,14 @@ Updating a plugin always asks you to restart DSH before conversations that were
 already open pick up the new code — so it is worth knowing what a release
 changes before deciding when to restart. That is what this file is for.
 
+## 0.2.8 — 2026-12-22
+
+- README images now show the current three-level mechanism diagram in all
+eight languages instead of the old plugin-page screenshots that still listed
+`off`. The localized diagrams ship in `docs/preview-*.png`.
+- The screenshot manifest `screenshots.json` points the plugin market at the
+same four current images.
+
 ## 0.2.7 — 2026-12-15
 
 - DeepSeek no longer offers `off` as a reasoning level — thinking is on by

@@ -17,7 +17,7 @@
 
 ## 省钱、省时间、省心，花费可见，随时开关
 
-![模型菜单里的「自动选择推理等级」](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/menu-zh.png)
+![模型菜单里的「自动选择推理等级」](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/menu-zh.png)
 
 - **省钱**：手动选推理等级，选低了要返工、更花钱，选高了白烧 token。自动选择每条消息只多花约 ¥0.0013（繁忙时段翻倍）。
 - **省时间**：手动选等级要点两下、花 2–3 秒，选低了还得重来，选高了浪费推理时间。自动选择只多等约 0.7 秒。
@@ -25,7 +25,7 @@
 - **花费可见**：菜单那一行直接写着本对话触发了几次、花了多少、等了多久；插件页里是累计总数。
 - **随时开关**：不想用就一键关掉；想用了再打开。
 
-![插件页里的累计总数](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/plugin-page-zh.png)
+![判断流程示意：你说的话、任务便签和选出的推理等级](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/preview-zh.png)
 
 *这是插件页：DSH → 插件 → dsh-auto-effort。*
 

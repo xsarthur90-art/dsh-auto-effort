@@ -17,7 +17,7 @@ Algo quebrou? [Abra uma issue](https://github.com/xsarthur90-art/dsh-auto-effort
 
 ## Mais barato, mais rápido, mais tranquilo — custo à vista, troque quando quiser
 
-![O menu do modelo com a linha Esforço automático](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/menu-pt.png)
+![O menu do modelo com a linha Esforço automático](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/menu-pt.png)
 
 - **Mais barato**: escolher o esforço à mão costuma dar errado — baixo demais gera retrabalho e mais gasto, alto demais queima tokens. O automático custa só cerca de `$0.0002` extra por mensagem fora do horário de pico, cerca de `$0.0004` no pico.
 - **Mais rápido**: escolher à mão leva dois cliques e 2–3 s; uma escolha baixa demais obriga a refazer o trabalho, e uma alta demais desperdiça tempo de raciocínio. O automático acrescenta apenas cerca de **0,7 s** por mensagem.
@@ -25,7 +25,7 @@ Algo quebrou? [Abra uma issue](https://github.com/xsarthur90-art/dsh-auto-effort
 - **Custo à vista**: a linha do menu mostra as execuções, o custo e o tempo de avaliação desta conversa, e a página do plug-in mantém um total acumulado.
 - **Troque quando quiser**: desligue quando não quiser, ligue quando quiser.
 
-![A página do plug-in, com os totais acumulados](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/plugin-page-pt.png)
+![Como ele decide: sua mensagem, a ficha da tarefa e o esforço escolhido](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/preview-pt.png)
 
 *Esta é a página do plug-in: DSH → Plug-ins → dsh-auto-effort.*
 

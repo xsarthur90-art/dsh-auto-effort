@@ -17,7 +17,7 @@ Something broken? [Open an issue](https://github.com/xsarthur90-art/dsh-auto-eff
 
 ## Cheaper, faster, more relaxed — cost in sight, switch anytime
 
-![The model menu with the Auto-select effort row](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/menu-en.png)
+![The model menu with the Auto-select effort row](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/menu-en.png)
 
 - **Cheaper**: picking an effort by hand usually means picking wrong — too low means rework and more spend, too high burns tokens. Auto costs only about `$0.0002` extra per message off-peak, about `$0.0004` at peak.
 - **Faster**: picking by hand takes two clicks and 2–3 s; a too-low pick means redoing the work, a too-high one wastes reasoning time. Auto adds only about **0.7 s** per message.
@@ -25,7 +25,7 @@ Something broken? [Open an issue](https://github.com/xsarthur90-art/dsh-auto-eff
 - **Cost in sight**: the menu row shows this conversation's runs, cost and judging time, and the plugin page keeps a running total.
 - **Switch anytime**: turn it off whenever you do not want it, on when you do.
 
-![The plugin page, with the running totals](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/plugin-page-en.png)
+![How it judges: your message, the task card, and the effort it picks](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/preview-en.png)
 
 *This is the plugin page — DSH → Plugins → dsh-auto-effort.*
 

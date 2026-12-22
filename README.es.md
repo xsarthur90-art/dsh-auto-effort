@@ -17,7 +17,7 @@ Deja de elegir un esfuerzo. Instálalo una vez y **DeepSeek elegirá uno por cad
 
 ## Más barato, más rápido, más tranquilo: coste a la vista, cámbialo cuando quieras
 
-![El menú del modelo con la fila Esfuerzo automático](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/menu-es.png)
+![El menú del modelo con la fila Esfuerzo automático](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/menu-es.png)
 
 - **Más barato**: elegir el esfuerzo a mano suele significar equivocarse: demasiado bajo implica rehacer el trabajo y gastar más; demasiado alto consume tokens. El modo automático solo cuesta unos `$0.0002` extra por mensaje en horas valle y unos `$0.0004` en horas punta.
 - **Más rápido**: elegir a mano requiere dos clics y 2–3 s; una elección demasiado baja obliga a rehacer el trabajo y una demasiado alta desperdicia tiempo de razonamiento. El modo automático solo añade unos **0,7 s** por mensaje.
@@ -25,7 +25,7 @@ Deja de elegir un esfuerzo. Instálalo una vez y **DeepSeek elegirá uno por cad
 - **Coste a la vista**: la fila del menú muestra las ejecuciones de esta conversación, el coste y el tiempo de evaluación, y la página del complemento mantiene un total acumulado.
 - **Cámbialo cuando quieras**: desactívalo cuando no lo quieras y actívalo cuando sí.
 
-![La página del complemento, con los totales acumulados](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.5/docs/plugin-page-es.png)
+![Cómo decide: tu mensaje, la ficha de tarea y el esfuerzo elegido](https://cdn.jsdelivr.net/npm/dsh-auto-effort@0.2.8/docs/preview-es.png)
 
 *Esta es la página del complemento: DSH → Complementos → dsh-auto-effort.*
 
